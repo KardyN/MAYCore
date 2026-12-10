@@ -2,11 +2,7 @@
   "required": true,
   "package": "tech.kardyn.may.mixin",
   "compatibilityLevel": "JAVA_21",
-  "mixins": [
-    "create.AnimatedBlazeBurnerMixin",
-    "create.BasinBlockEntityMixin",
-    "create.BasinCategoryMixin"
-  ],
+  "mixins": ["create.AnimatedBlazeBurnerMixin", "create.BasinBlockEntityMixin", "create.BasinCategoryMixin", "create.CreateJEIMixin", "create.CrushingWheelControllerBlockEntityMixin"],
   "injectors": {
     "defaultRequire": 1
   },
