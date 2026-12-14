@@ -12,9 +12,11 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
+import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.AddReloadListenerEvent;
 import org.slf4j.Logger;
+import tech.kardyn.may.client.ClientProxy;
 import tech.kardyn.may.common.MAYMenuTypes;
 import tech.kardyn.may.common.block.MAYBlocks;
 import tech.kardyn.may.common.component.food.MAYFoodTraits;
@@ -32,6 +34,7 @@ public class MAYCore {
 
     public MAYCore(IEventBus modEventBus, ModContainer modContainer) {
         modEventBus.addListener(this::commonSetup);
+        modEventBus.addListener(this::registerMenuScreens);
         MAYBlocks.init(modEventBus);
         MAYItems.init(modEventBus);
         MAYFoodTraits.init(modEventBus);
@@ -46,6 +49,10 @@ public class MAYCore {
     private void commonSetup(FMLCommonSetupEvent event) {
         MAYMultiblocks.setup(event);
         event.enqueueWork(MAYInteractionManager::init);
+    }
+
+    private void registerMenuScreens(RegisterMenuScreensEvent ev){
+        new ClientProxy().registerMenuScreens(ev);
     }
 
     @SubscribeEvent

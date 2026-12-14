@@ -242,20 +242,16 @@ public class HeatExchangerLogic implements IMultiblockLogic<HeatExchangerLogic.S
                     new FluidTankFiltered(CAPACITY));
         }
 
-        public static Tanks client() {
-            return new Tanks(
-                    new FluidTankFiltered(CAPACITY),
-                    new FluidTankFiltered(CAPACITY),
-                    new FluidTankFiltered(CAPACITY),
-                    new FluidTankFiltered(CAPACITY));
-        }
-
-        private Tanks(FluidTankFiltered tubeInput, FluidTankFiltered tubeOutput, FluidTankFiltered shellInput, FluidTankFiltered shellOutput) {
+        public Tanks(FluidTankFiltered tubeInput, FluidTankFiltered tubeOutput, FluidTankFiltered shellInput, FluidTankFiltered shellOutput) {
             this.tubeInput = tubeInput;
             this.tubeOutput = tubeOutput;
             this.shellInput = shellInput;
             this.shellOutput = shellOutput;
             this.array = new IFluidTank[]{tubeInput, tubeOutput, shellInput, shellOutput};
+        }
+
+        public Tanks(){
+            this(new FluidTankFiltered(CAPACITY), new FluidTankFiltered(CAPACITY), new FluidTankFiltered(CAPACITY), new FluidTankFiltered(CAPACITY));
         }
 
         public void readNBT(CompoundTag nbt, HolderLookup.Provider provider) {
