@@ -7,15 +7,18 @@
 package tech.kardyn.may;
 
 import com.mojang.logging.LogUtils;
+import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
+import net.neoforged.fml.loading.FMLEnvironment;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.AddReloadListenerEvent;
 import org.slf4j.Logger;
+import tech.kardyn.may.client.MAYClientEventHandler;
 import tech.kardyn.may.client.ClientProxy;
 import tech.kardyn.may.common.MAYMenuTypes;
 import tech.kardyn.may.common.block.MAYBlocks;
@@ -25,7 +28,9 @@ import tech.kardyn.may.common.crafting.MAYRecipeSerializers;
 import tech.kardyn.may.common.crafting.MAYResourceManagerReloadListener;
 import tech.kardyn.may.common.item.MAYItems;
 import tech.kardyn.may.common.multiblock.MAYMultiblocks;
+import tech.kardyn.may.common.util.MAYAttachments;
 import tech.kardyn.may.common.util.MAYInteractionManager;
+import tech.kardyn.may.network.PacketManager;
 
 @Mod(MAYCore.MODID)
 public class MAYCore {
@@ -35,15 +40,23 @@ public class MAYCore {
     public MAYCore(IEventBus modEventBus, ModContainer modContainer) {
         modEventBus.addListener(this::commonSetup);
         modEventBus.addListener(this::registerMenuScreens);
+        modEventBus.addListener(PacketManager::setup);
         MAYBlocks.init(modEventBus);
         MAYItems.init(modEventBus);
+        MAYAttachments.init(modEventBus);
         MAYFoodTraits.init(modEventBus);
         MAYMultiblocks.init(modEventBus);
         MAYRecipeTypes.init(modEventBus);
         MAYRecipeSerializers.init(modEventBus);
         MAYMenuTypes.forceClassLoad();
+        MAYEventHandler.init();
         NeoForge.EVENT_BUS.addListener(this::addReloadListeners);
         NeoForge.EVENT_BUS.register(this);
+
+        if (FMLEnvironment.dist == Dist.CLIENT)
+        {
+            MAYClientEventHandler.init();
+        }
     }
 
     private void commonSetup(FMLCommonSetupEvent event) {
