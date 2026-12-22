@@ -9,6 +9,7 @@ package tech.kardyn.may.common.pollution;
 import com.mojang.logging.LogUtils;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.chunk.ChunkAccess;
 import net.neoforged.neoforge.attachment.AttachmentType;
@@ -21,14 +22,26 @@ public interface IPollutionSource
 {
     Logger LOGGER = LogUtils.getLogger();
 
+    long may$getNextPollutionTick();
+    void may$setNextPollutionTick(Level level, long currentTick);
+
+    default boolean may$canTickPollution(Level level)
+    {
+        long currentTick = level.getGameTime();
+
+        if (currentTick < may$getNextPollutionTick()) return false;
+        may$setNextPollutionTick(level, currentTick);
+        return true;
+    }
+
     default float[] may$getPollutionPerTick()
     {
         return new float[] {0.0f, 0.0f, 0.0f, 0.0f};
     }
 
-    default boolean may$isActivelyPolluting()
+    default long may$getPollutionTickDelay(RandomSource random)
     {
-        return false;
+        return (long) 30 + random.nextInt(10);
     }
 
     static void addPollution(Level level, BlockPos pos, float[] deltaPollution)

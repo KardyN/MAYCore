@@ -17,7 +17,11 @@ import org.slf4j.Logger;
 import tech.kardyn.may.common.pollution.PollutionData;
 import tech.kardyn.may.common.util.MAYAttachments;
 
+import java.util.List;
 import java.util.Locale;
+
+import static net.minecraft.ChatFormatting.GOLD;
+import static tech.kardyn.may.MAYCore.MOD_NAME;
 
 public final class MAYClientEventHandler
 {
@@ -37,6 +41,10 @@ public final class MAYClientEventHandler
         assert level != null;
         assert player != null;
         PollutionData data = level.getChunkAt(player.blockPosition()).getData(MAYAttachments.POLLUTION.get());
-        event.getLeft().add(String.format(Locale.ROOT, "MAY Pollution: PM %.2f | CO₂ %.2f | SO₂ %.2f | NO₂ %.2f", data.pm(), data.co2(), data.so2(), data.no2()));
+        final List<String> tooltip = event.getLeft();
+
+        tooltip.add("");
+        tooltip.add(GOLD + MOD_NAME);
+        tooltip.add("Chunk Pollution: PM %.1f | CO₂ %.1f | SO₂ %.1f | NO₂ %.1f".formatted(data.pm(), data.co2(), data.so2(), data.no2()));
     }
 }

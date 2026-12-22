@@ -14,7 +14,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 import tech.kardyn.may.MAYCore;
 
 public class MAYRecipeSerializers {
-    private static final DeferredRegister<RecipeSerializer<?>> REGISTER = DeferredRegister.create(Registries.RECIPE_SERIALIZER, MAYCore.MODID);
+    private static final DeferredRegister<RecipeSerializer<?>> REGISTER = DeferredRegister.create(Registries.RECIPE_SERIALIZER, MAYCore.MOD_ID);
     public static final DeferredHolder<RecipeSerializer<?>, HeatExchangerRecipeSerializer> HEAT_EXCHANGER_SERIALIZER = REGISTER.register("heat_exchanger", HeatExchangerRecipeSerializer::new);
 
     public static void init(IEventBus modEventBus) {

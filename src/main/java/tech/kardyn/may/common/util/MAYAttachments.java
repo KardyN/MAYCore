@@ -17,7 +17,7 @@ import java.util.function.Supplier;
 
 public class MAYAttachments
 {
-    public static final DeferredRegister<AttachmentType<?>> ATTACHMENT_TYPES = DeferredRegister.create(NeoForgeRegistries.ATTACHMENT_TYPES, MAYCore.MODID);
+    public static final DeferredRegister<AttachmentType<?>> ATTACHMENT_TYPES = DeferredRegister.create(NeoForgeRegistries.ATTACHMENT_TYPES, MAYCore.MOD_ID);
 
     public static final Supplier<AttachmentType<PollutionData>> POLLUTION = ATTACHMENT_TYPES.register(
         "pollution", () -> AttachmentType.builder(() -> new PollutionData(0.0f, 0.0f, 0.0f, 0.0f))

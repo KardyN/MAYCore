@@ -8,7 +8,6 @@ package tech.kardyn.may.network;
 
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.server.level.ServerPlayer;
-import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import net.neoforged.neoforge.network.handling.IPayloadHandler;
 import net.neoforged.neoforge.network.registration.PayloadRegistrar;
@@ -21,7 +20,7 @@ public final class PacketManager
 {
     public static void setup(RegisterPayloadHandlersEvent event)
     {
-        final PayloadRegistrar register = event.registrar(MAYCore.MODID);
+        final PayloadRegistrar register = event.registrar(MAYCore.MOD_ID);
 
         // Server -> Client
         register.playToClient(ChunkPollutionPacket.TYPE, ChunkPollutionPacket.CODEC, onClient(ChunkPollutionPacket::handle));

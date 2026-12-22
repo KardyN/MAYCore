@@ -32,9 +32,10 @@ import tech.kardyn.may.common.util.MAYAttachments;
 import tech.kardyn.may.common.util.MAYInteractionManager;
 import tech.kardyn.may.network.PacketManager;
 
-@Mod(MAYCore.MODID)
+@Mod(MAYCore.MOD_ID)
 public class MAYCore {
-    public static final String MODID = "may";
+    public static final String MOD_ID = "may";
+    public static final String MOD_NAME = "Materials Around You";
     public static final Logger LOGGER = LogUtils.getLogger();
 
     public MAYCore(IEventBus modEventBus, ModContainer modContainer) {
