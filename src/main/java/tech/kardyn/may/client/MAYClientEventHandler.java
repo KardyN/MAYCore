@@ -18,7 +18,6 @@ import tech.kardyn.may.common.pollution.PollutionData;
 import tech.kardyn.may.common.util.MAYAttachments;
 
 import java.util.List;
-import java.util.Locale;
 
 import static net.minecraft.ChatFormatting.GOLD;
 import static tech.kardyn.may.MAYCore.MOD_NAME;

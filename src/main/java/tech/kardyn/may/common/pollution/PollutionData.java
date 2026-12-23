@@ -9,6 +9,8 @@ package tech.kardyn.may.common.pollution;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 
+import static java.lang.Math.max;
+
 public final class PollutionData
 {
     public static final Codec<PollutionData> CODEC =
@@ -24,6 +26,14 @@ public final class PollutionData
     private float so2;
     private float no2;
 
+    public PollutionData()
+    {
+        this.pm = 0.0f;
+        this.co2 = 0.0f;
+        this.so2 = 0.0f;
+        this.no2 = 0.0f;
+    }
+
     public PollutionData(float pm, float co2, float so2, float no2)
     {
         this.pm = pm;
@@ -37,11 +47,56 @@ public final class PollutionData
     public float so2() { return so2;}
     public float no2() { return no2;}
 
-    public void update(float pm, float co2, float so2, float no2)
+    public PollutionData copy()
+    {
+        return new PollutionData(this.pm, this.co2, this.so2, this.no2);
+    }
+
+    public void set(float pm, float co2, float so2, float no2)
     {
         this.pm = pm;
         this.co2 = co2;
         this.so2 = so2;
         this.no2 = no2;
+    }
+
+    public void set(float[] data)
+    {
+        this.pm = data[0];
+        this.co2 = data[1];
+        this.so2 = data[2];
+        this.no2 = data[3];
+    }
+
+    public void add(float pm, float co2, float so2, float no2)
+    {
+        this.pm += pm;
+        this.co2 += co2;
+        this.so2 += so2;
+        this.no2 += no2;
+    }
+
+    public void add(float[] data)
+    {
+        this.pm += data[0];
+        this.co2 += data[1];
+        this.so2 += data[2];
+        this.no2 += data[3];
+    }
+
+    public void add(float delta)
+    {
+        this.pm += delta;
+        this.co2 += delta;
+        this.so2 += delta;
+        this.no2 += delta;
+    }
+
+    public void resetNegativeValues()
+    {
+        this.pm = max(pm, 0.0f);
+        this.co2 = max(co2, 0.0f);
+        this.so2 = max(so2, 0.0f);
+        this.no2 = max(no2, 0.0f);
     }
 }

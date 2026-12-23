@@ -60,7 +60,7 @@ public record ChunkPollutionPacket(ChunkPos pos, float pm, float co2, float so2,
         final LevelChunk chunk = level.getChunk(pos.x, pos.z);
         PollutionData pollution = chunk.getData(MAYAttachments.POLLUTION.get());
 
-        pollution.update(pm, co2, so2, no2);
+        pollution.set(pm, co2, so2, no2);
         chunk.setData(MAYAttachments.POLLUTION.get(), pollution);
     }
 }
