@@ -37,7 +37,7 @@ public final class MAYEventHandler
         LevelChunk chunk = event.getChunk();
         PollutionData data = PollutionSavedData.get(event.getLevel()).getPollution(chunk.getPos());
 
-        MAYCore.LOGGER.info(
+        MAYCore.LOGGER.debug(
             "Sending pollution for {}: pm={}, co2={}, so2={}, no2={}",
             chunk.getPos(), data.pm(), data.co2(), data.so2(), data.no2()
         );
