@@ -6,14 +6,14 @@
 
 package tech.kardyn.may.client;
 
-import com.mojang.logging.LogUtils;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.world.level.Level;
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.CustomizeGuiOverlayEvent;
 import net.neoforged.neoforge.common.NeoForge;
-import org.slf4j.Logger;
+import tech.kardyn.may.client.overworld.ClientPollution;
 import tech.kardyn.may.common.pollution.PollutionData;
 import tech.kardyn.may.common.util.MAYAttachments;
 
@@ -24,13 +24,12 @@ import static tech.kardyn.may.MAYCore.MOD_NAME;
 
 public final class MAYClientEventHandler
 {
-    public static final Logger LOGGER = LogUtils.getLogger();
-
     public static void init()
     {
         final IEventBus bus = NeoForge.EVENT_BUS;
 
         bus.addListener(MAYClientEventHandler::onDebugText);
+        bus.addListener(MAYClientEventHandler::onClientTick);
     }
 
     public static void onDebugText(CustomizeGuiOverlayEvent.DebugText event)
@@ -45,5 +44,11 @@ public final class MAYClientEventHandler
         tooltip.add("");
         tooltip.add(GOLD + MOD_NAME);
         tooltip.add("Chunk Pollution: PM %.1f | CO₂ %.1f | SO₂ %.1f | NO₂ %.1f".formatted(data.pm(), data.co2(), data.so2(), data.no2()));
+        tooltip.add("Client Pollution: PM %.2f | CO₂ N/A | SO₂ %.2f | NO₂ %.2f".formatted(ClientPollution.getCurrentPMStrength(), ClientPollution.getCurrentSO2Strength(), ClientPollution.getCurrentNO2Strength()));
+    }
+
+    public static void onClientTick(ClientTickEvent.Post event)
+    {
+        ClientPollution.update();
     }
 }

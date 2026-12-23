@@ -8,5 +8,5 @@
   },
   "overwrites": {
     "requireAnnotations": true
-  }
+  }, "client": ["tfc.LevelRendererExtensionMixin"]
 }
