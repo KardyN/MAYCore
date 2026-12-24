@@ -102,7 +102,7 @@ public final class PollutionSavedData extends SavedData
 
     public void updatePollution(ServerLevel serverLevel)
     {
-        final float dissipationRate = 0.0f;
+        final float dissipationRate = 0.01f;
         final float diffusionFraction = 0.1f;
 
         Map<Long, float[]> deltaMap = new HashMap<>();

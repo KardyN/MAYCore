@@ -44,6 +44,8 @@ public final class ClientPollution
 
     private static float smoothStrength(float pollution)
     {
+        if (Float.isNaN(pollution)) return 0.0f;
+
         float clamped = Mth.clamp((pollution - MIN) / (MAX - MIN), 0.0f, 1.0f);
         return clamped * clamped * (3 - 2 *clamped);
     }
